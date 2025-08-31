@@ -1,0 +1,32 @@
+[nodes]
+
+1 2 3 4 5 6
+
+[links]
+
+(1,2) delay 0.010 prob 0.0
+(2,3) delay 0.010 prob 0.0
+(3,4) delay 0.010 prob 0.0
+(4,5) delay 0.010 prob 0.0
+(5,1) delay 0.010 prob 0.0
+(1,6) delay 0.010 prob 0.0
+(3,6) delay 0.010 prob 0.0
+(2,6) delay 0.010 prob 0.0
+
+[events]
+
+0.00 linkdying (1,6)
+0.00 linkdying (2,6)
+0.00 linkdying (3,6)
+100.00 xmit (1,2)
+100.00 xmit (3,1)
+200.00 linkdying (1,2)
+200.00 linkdying (2,3)
+250.00 linkcomingup (1,6)
+250.00 linkcomingup (6,3)
+300.00 xmit (1,6)
+325.00 xmit (3,1)
+350.00 linkcomingup (6,2)
+400.00 xmit (1,2)
+450.00 xmit (5,2)
+500.00 end

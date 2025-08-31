@@ -1,0 +1,84 @@
+# Our Tests:
+
+## System tests:
+### pingpongtest
+Pingpongtest is a simple test of a cyclic graph that we used
+to make sure that in the basic cases our routing and dv tables
+were correct, and that we can route beyond our immediate neighbors.
+
+### dyingtest
+Dyingtest takes the same graph from pingpongtest, and ensures that after
+a connection dies, we eventually recover and are able to route packets
+correctly so that they reach their desired target.
+
+### resurrectiontest
+Resurrectiontest tests to see if we are able to successfully detect a link
+coming back to life and re-discover the neighbors correctly.
+
+### changetest
+Changetest tests to see if we correctly update routing costs and decisions
+given a link's cost changing.
+
+### isolatetest
+Isolatetest tests to see if after we completely disconnect a node, it is able
+to be reconnected with its neighbors and route packets correctly.
+
+### probabilitytest
+Probabilitiytest tests to see if we can robustly handle a network with some
+unstable links.
+
+###complete_graph_test
+Complete_graph_test tests with a network topology represented by a completely
+connected graph (with the same RTT on each port). We test the network to 
+check the way data packets are routed after links are disconnected. 
+
+###basic_posion_reverse_test 
+Basic_posion_reverse_test tests with a network similar to the example shown in 
+class and makes sure it takes the correct path after the delay on one of the 
+links is changed. 
+
+###ring1test
+Ring1test tests our protocol with a ring network and tests that the protocol
+correctly reroutes after removing and re-adding a link.
+
+###ring2test
+Ring2test tests our protocol with a ring network and tests that our protocol
+correctly reroutes after a node in the network is replaced with another node.
+
+###ring3test
+Ring3test tests our protocol with a ring network and tests that our protocol
+correctly reroutes after changing link delays. This also implicitly tests that
+our protocol correctly selects the shortest path.
+
+###star1test
+Star1test tests our protocol with a star network topology and tests that our protocol
+correctly reroutes when a new link is added to the network.
+
+###line1test
+Line1test tests our protocol with a line network topology and tests that our protocol
+correctly reroutes when a node is replaced in the network. It also tests that
+the protocol behaves correctly a node is moved to a different location in the
+network, and tests that nodes are removed correctly.
+
+###disjoint_cycles_test
+Disjoint_cycles_test tests our protocol with a network topology that consists 
+of two sets of cycles connected by a link between two nodes (one node in each 
+cycle set). This test allows us to make sure that the protocol is eventually able 
+to exit out of a cycle if the link connecting the two sets is broken and then 
+brought back. 
+
+###largetest
+Largetest tests the protocol with a large network (20 nodes), and tests that
+the protocol correctly reroutes when links are added and removed. This test
+specifically ensures that our protocol works correctly with a large number of
+nodes (and links).
+
+## Component tests:
+### basictest
+Basictest simply ensures that all our timer events are running on the right 
+schedule (checking freshness every second, sending pings every 10 seconds, and
+sending dv packets every 30 seconds.)
+
+### inactivetest
+Inactivetest tests to see that links properly delete their entries for routers
+that they can no longer reach and delete those from their tables.

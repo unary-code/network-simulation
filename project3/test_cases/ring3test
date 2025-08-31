@@ -1,0 +1,23 @@
+[nodes]
+
+1 2 3 4 5
+
+[links]
+
+(1,2) delay 0.100 prob 0.0
+(2,3) delay 0.010 prob 0.0
+(3,4) delay 0.010 prob 0.0
+(4,5) delay 0.010 prob 0.0
+(5,1) delay 0.010 prob 0.0
+
+[events]
+
+105.00 xmit (1,2)
+115.00 xmit (3,1)
+150.00 changedelay (1,2) 0.010
+175.00 xmit (1,2)
+185.00 xmit (3,1)
+200.00 changedelay (1,2) 0.100
+225.00 xmit (1,2)
+235.00 xmit (3,1)
+300.00 end

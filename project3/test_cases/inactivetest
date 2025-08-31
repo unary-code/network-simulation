@@ -1,0 +1,15 @@
+[nodes]
+       
+1 2
+       
+[links]
+       
+(1,2) delay 0.010 prob 0.0
+
+       
+[events]
+
+0.80 linkdying (1, 2)
+50.00 xmit (1, 2)
+60.00 xmit (1, 2)
+121.00 end
